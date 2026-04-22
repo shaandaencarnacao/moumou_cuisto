@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Moumou Cuisto 🍳</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --cream: #fdf6ee;
@@ -18,7 +21,11 @@
       --text-muted: #8a6a52;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -31,20 +38,25 @@
     body::before {
       content: '';
       position: fixed;
-      top: -150px; right: -150px;
-      width: 500px; height: 500px;
+      top: -150px;
+      right: -150px;
+      width: 400px;
+      height: 400px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(232,168,48,0.18) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(232, 168, 48, 0.18) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
+
     body::after {
       content: '';
       position: fixed;
-      bottom: -200px; left: -100px;
-      width: 600px; height: 600px;
+      bottom: -200px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(217,92,43,0.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(217, 92, 43, 0.12) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -52,22 +64,32 @@
     /* ---- HEADER ---- */
     header {
       text-align: center;
-      padding: 2.5rem 1rem 1.5rem;
+      padding: 2rem 1rem 1.2rem;
       position: relative;
       z-index: 1;
     }
+
     .logo-icon {
-      font-size: 2.8rem;
+      font-size: 2.4rem;
       display: inline-block;
       animation: float 3s ease-in-out infinite;
     }
+
     @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
     }
+
     header h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 3rem;
+      font-size: clamp(1.9rem, 6vw, 3rem);
       font-weight: 900;
       color: var(--brown);
       letter-spacing: -0.5px;
@@ -75,25 +97,27 @@
       align-items: center;
       gap: 0.5rem;
     }
+
     header h1 span.star {
       color: var(--orange);
     }
+
     header p.tagline {
       margin-top: 0.4rem;
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: clamp(0.82rem, 3vw, 1rem);
       font-weight: 500;
     }
+
     .stars-row {
       color: var(--gold);
-      font-size: 1.1rem;
+      font-size: 1rem;
       margin-top: 0.3rem;
       letter-spacing: 4px;
     }
 
-    /* ---- DIVIDER ---- */
     .divider {
-      width: 80px;
+      width: 60px;
       height: 3px;
       background: linear-gradient(90deg, var(--orange), var(--gold));
       border-radius: 2px;
@@ -105,59 +129,75 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0;
-      padding: 1.8rem 1rem 0.5rem;
+      padding: 1.5rem 1rem 0.5rem;
       position: relative;
       z-index: 1;
     }
+
     .step-bubble {
-      width: 38px; height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
       border: 2.5px solid #d9c4b0;
       background: var(--cream);
       color: #b8a090;
       transition: all 0.4s ease;
       position: relative;
       z-index: 2;
+      flex-shrink: 0;
     }
+
     .step-bubble.active {
       background: linear-gradient(135deg, var(--orange), var(--orange-light));
       border-color: var(--orange);
       color: white;
-      box-shadow: 0 0 0 5px rgba(217,92,43,0.18);
+      box-shadow: 0 0 0 5px rgba(217, 92, 43, 0.18);
     }
+
     .step-bubble.done {
       background: linear-gradient(135deg, var(--gold), #f0b840);
       border-color: var(--gold);
       color: white;
     }
+
     .step-bubble.done::after {
       content: '✓';
       position: absolute;
       font-size: 1rem;
     }
-    .step-bubble.done span { display: none; }
+
+    .step-bubble.done span {
+      display: none;
+    }
+
     .step-line {
-      width: 70px; height: 2.5px;
+      flex: 1;
+      max-width: 80px;
+      height: 2.5px;
       background: #d9c4b0;
       transition: background 0.4s ease;
-      position: relative;
-      z-index: 1;
     }
+
     .step-line.done {
       background: linear-gradient(90deg, var(--gold), var(--orange));
     }
+
     .step-label {
       position: absolute;
-      bottom: -22px;
-      font-size: 0.72rem;
+      bottom: -20px;
+      font-size: 0.68rem;
       font-weight: 600;
       color: var(--text-muted);
       white-space: nowrap;
-      left: 50%; transform: translateX(-50%);
+      left: 50%;
+      transform: translateX(-50%);
     }
+
     .step-wrapper {
       position: relative;
       display: flex;
@@ -169,25 +209,29 @@
     .card {
       background: white;
       border-radius: 20px;
-      box-shadow: 0 4px 30px rgba(120,70,30,0.10), 0 1px 8px rgba(120,70,30,0.06);
-      padding: 2.2rem 2.4rem;
+      box-shadow: 0 4px 30px rgba(120, 70, 30, 0.10), 0 1px 8px rgba(120, 70, 30, 0.06);
+      padding: clamp(1.2rem, 5vw, 2.2rem) clamp(1rem, 5vw, 2.4rem);
       max-width: 720px;
-      margin: 2.5rem auto 2rem;
+      margin: 2rem auto 1.5rem;
       position: relative;
       z-index: 1;
-      border: 1.5px solid rgba(232,168,48,0.15);
+      border: 1.5px solid rgba(232, 168, 48, 0.15);
+      width: calc(100% - 2rem);
     }
+
     .card-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.55rem;
+      font-size: clamp(1.2rem, 4vw, 1.55rem);
       font-weight: 700;
       color: var(--orange);
       margin-bottom: 0.4rem;
     }
+
     .card-subtitle {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
+      font-size: clamp(0.85rem, 3vw, 0.95rem);
+      margin-bottom: 1.3rem;
+      line-height: 1.5;
     }
 
     /* ---- TEXTAREA ---- */
@@ -195,7 +239,7 @@
       width: 100%;
       border: 1.5px solid #e2d0be;
       border-radius: 12px;
-      padding: 1rem 1.2rem;
+      padding: 0.9rem 1.1rem;
       font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
       color: var(--text-dark);
@@ -203,37 +247,53 @@
       resize: none;
       outline: none;
       transition: border-color 0.25s, box-shadow 0.25s;
-      min-height: 110px;
-    }
-    textarea::placeholder { color: #c0a88c; font-style: italic; }
-    textarea:focus {
-      border-color: var(--orange-light);
-      box-shadow: 0 0 0 4px rgba(217,92,43,0.12);
+      min-height: 100px;
+      -webkit-appearance: none;
     }
 
-    /* ---- BUTTON ---- */
+    textarea::placeholder {
+      color: #c0a88c;
+      font-style: italic;
+    }
+
+    textarea:focus {
+      border-color: var(--orange-light);
+      box-shadow: 0 0 0 4px rgba(217, 92, 43, 0.12);
+    }
+
+    /* ---- BUTTONS ---- */
     .btn-main {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
       background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
       color: white;
       font-weight: 700;
-      font-size: 1rem;
-      padding: 0.85rem 2rem;
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      padding: 0.9rem 1.8rem;
       border-radius: 50px;
       border: none;
       cursor: pointer;
-      margin-top: 1.3rem;
+      margin-top: 1.2rem;
       transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 18px rgba(217,92,43,0.35);
+      box-shadow: 0 4px 18px rgba(217, 92, 43, 0.35);
       letter-spacing: 0.3px;
+      width: 100%;
+      max-width: 260px;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
+
     .btn-main:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(217,92,43,0.45);
+      box-shadow: 0 8px 24px rgba(217, 92, 43, 0.45);
     }
-    .btn-main:active { transform: scale(0.98); }
+
+    .btn-main:active {
+      transform: scale(0.97);
+    }
+
     .btn-main:disabled {
       opacity: 0.6;
       cursor: not-allowed;
@@ -243,105 +303,150 @@
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      justify-content: center;
+      gap: 0.4rem;
       background: transparent;
       color: var(--orange);
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.6rem 1.4rem;
+      font-size: 0.88rem;
+      padding: 0.65rem 1.3rem;
       border-radius: 50px;
       border: 2px solid var(--orange);
       cursor: pointer;
-      margin-top: 1rem;
       transition: all 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
+
     .btn-secondary:hover {
-      background: rgba(217,92,43,0.08);
+      background: rgba(217, 92, 43, 0.08);
     }
 
     /* ---- MEAL LIST ---- */
     .meal-list {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.75rem;
       margin-top: 0.5rem;
     }
+
     .meal-item {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
       background: var(--cream);
       border: 1.5px solid #e8d5be;
       border-radius: 14px;
-      padding: 1rem 1.3rem;
+      padding: 0.9rem 1.1rem;
       cursor: pointer;
-      transition: all 0.25s;
+      transition: all 0.22s;
       text-align: left;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
-    .meal-item:hover {
+
+    .meal-item:hover,
+    .meal-item:active {
       border-color: var(--orange-light);
       background: #fef0e6;
-      transform: translateX(5px);
-      box-shadow: 0 4px 16px rgba(217,92,43,0.12);
+      transform: translateX(4px);
+      box-shadow: 0 4px 16px rgba(217, 92, 43, 0.12);
     }
-    .meal-item .meal-emoji {
-      font-size: 2rem;
+
+    .meal-emoji {
+      font-size: 1.9rem;
       flex-shrink: 0;
     }
-    .meal-item .meal-name {
+
+    .meal-name {
       font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
       font-weight: 700;
       color: var(--brown);
     }
-    .meal-item .meal-desc {
-      font-size: 0.85rem;
+
+    .meal-desc {
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 0.1rem;
+      line-height: 1.4;
     }
-    .meal-item .meal-arrow {
+
+    .meal-arrow {
       margin-left: auto;
       color: var(--orange-light);
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       flex-shrink: 0;
       transition: transform 0.2s;
     }
-    .meal-item:hover .meal-arrow { transform: translateX(4px); }
 
-    /* ---- RECIPE ---- */
-    .recipe-section {
-      margin-top: 1.8rem;
+    .meal-item:hover .meal-arrow {
+      transform: translateX(4px);
     }
-    .recipe-meal-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--brown);
-      margin-bottom: 0.3rem;
-    }
+
+    /* ---- RECIPE HEADER ---- */
     .recipe-tag {
       display: inline-block;
       background: linear-gradient(135deg, var(--orange), var(--gold));
       color: white;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.25rem 0.8rem;
+      padding: 0.22rem 0.8rem;
       border-radius: 50px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.8rem;
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
+    .recipe-meal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 900;
+      color: var(--brown);
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .recipe-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .recipe-badge {
+      background: #fef0e6;
+      border: 1px solid #e8d0b8;
+      border-radius: 50px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--brown);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .recipe-intro {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.93rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.65;
+      border-left: 3px solid var(--gold);
+      padding-left: 1rem;
+    }
+
+    /* ---- RECIPE BLOCK ---- */
     .recipe-block {
       background: var(--cream);
       border-radius: 16px;
-      padding: 1.5rem 1.8rem;
-      margin-bottom: 1.4rem;
+      padding: clamp(1rem, 4vw, 1.5rem) clamp(1rem, 4vw, 1.6rem);
+      margin-bottom: 1.2rem;
       border: 1.5px solid #e8d5be;
     }
+
     .recipe-block-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--orange);
       margin-bottom: 1rem;
@@ -349,79 +454,172 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .recipe-block-title .block-icon {
-      font-size: 1.3rem;
-    }
 
-    /* Ingredients list */
+    /* ---- INGREDIENTS ---- */
     .ingredients-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 0.6rem;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.55rem;
     }
+
     .ingredient-chip {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 0.5rem;
       background: white;
       border-radius: 10px;
-      padding: 0.5rem 0.9rem;
-      font-size: 0.9rem;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.86rem;
       border: 1px solid #e2d0be;
       color: var(--text-dark);
-    }
-    .ingredient-chip::before {
-      content: '•';
-      color: var(--orange);
-      font-size: 1.2rem;
-      line-height: 1;
+      line-height: 1.4;
     }
 
-    /* Steps */
+    .ingredient-dot {
+      color: var(--orange);
+      font-size: 1.1rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* ---- STEPS — NEW DESIGN ---- */
     .steps-list {
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 0;
     }
-    .step-item {
+
+    .step-card {
       display: flex;
-      gap: 1rem;
-      align-items: flex-start;
+      gap: 0;
+      position: relative;
     }
-    .step-number {
+
+    /* Vertical timeline line */
+    .step-card:not(:last-child) .step-left::after {
+      content: '';
+      position: absolute;
+      left: 17px;
+      top: 40px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(217, 92, 43, 0.3), rgba(232, 168, 48, 0.1));
+    }
+
+    .step-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      padding-right: 1rem;
       flex-shrink: 0;
-      width: 34px; height: 34px;
+    }
+
+    .step-num-circle {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--orange), var(--orange-light));
       color: white;
       font-weight: 700;
-      font-size: 0.9rem;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 8px rgba(217,92,43,0.3);
-      margin-top: 1px;
-    }
-    .step-text {
-      font-size: 0.95rem;
-      line-height: 1.65;
-      color: var(--text-dark);
-      flex: 1;
-    }
-    .step-text strong {
-      color: var(--brown);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(217, 92, 43, 0.35);
+      flex-shrink: 0;
+      z-index: 1;
     }
 
-    /* Chef tip */
+    .step-right {
+      flex: 1;
+      padding-bottom: 1.4rem;
+      min-width: 0;
+    }
+
+    .step-card:last-child .step-right {
+      padding-bottom: 0;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .step-title-text {
+      font-weight: 700;
+      font-size: clamp(0.9rem, 2.5vw, 0.98rem);
+      color: var(--brown);
+      line-height: 1.3;
+    }
+
+    .step-duration {
+      background: rgba(232, 168, 48, 0.15);
+      color: #a07020;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: 20px;
+      white-space: nowrap;
+      border: 1px solid rgba(232, 168, 48, 0.35);
+    }
+
+    .step-detail-text {
+      font-size: clamp(0.84rem, 2.5vw, 0.9rem);
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .step-detail-text strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Step tips/notes inside step */
+    .step-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      background: white;
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      margin-top: 0.7rem;
+      font-size: 0.83rem;
+      color: var(--text-dark);
+      border-left: 3px solid var(--orange-light);
+      line-height: 1.5;
+    }
+
+    /* ---- CHEF TIP ---- */
     .chef-tip {
       background: linear-gradient(135deg, #fff8ee, #fef0d6);
-      border-left: 4px solid var(--gold);
-      border-radius: 0 12px 12px 0;
-      padding: 1rem 1.3rem;
-      font-size: 0.9rem;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      font-size: 0.88rem;
       color: var(--text-dark);
-      font-style: italic;
-      margin-top: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      border: 1.5px solid rgba(232, 168, 48, 0.3);
+      line-height: 1.6;
+      margin-top: 0.5rem;
     }
-    .chef-tip strong { font-style: normal; color: var(--brown); }
+
+    .chef-tip-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .chef-tip strong {
+      color: var(--brown);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
 
     /* ---- LOADING ---- */
     .loader {
@@ -432,57 +630,87 @@
       padding: 2.5rem 1rem;
       gap: 1rem;
     }
+
     .loader-dots {
-      display: flex; gap: 8px;
+      display: flex;
+      gap: 8px;
     }
+
     .loader-dots span {
-      width: 10px; height: 10px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--orange);
       display: inline-block;
       animation: bounce 1.2s infinite ease-in-out;
     }
-    .loader-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .loader-dots span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes bounce {
-      0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
-      40% { transform: scale(1); opacity: 1; }
+
+    .loader-dots span:nth-child(2) {
+      animation-delay: 0.2s;
     }
+
+    .loader-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.6);
+        opacity: 0.5;
+      }
+
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
     .loader-text {
       color: var(--text-muted);
       font-size: 0.95rem;
       font-style: italic;
+      text-align: center;
     }
 
     /* ---- API KEY SETUP ---- */
     .api-setup {
       background: linear-gradient(135deg, #fff8f0, #fef0de);
       border-radius: 20px;
-      padding: 2rem 2.4rem;
+      padding: clamp(1.5rem, 5vw, 2rem) clamp(1.2rem, 5vw, 2.4rem);
       max-width: 720px;
-      margin: 2rem auto 1rem;
+      margin: 1.5rem auto 1rem;
       border: 1.5px dashed var(--orange-light);
       text-align: center;
       position: relative;
       z-index: 1;
+      width: calc(100% - 2rem);
     }
+
     .api-setup h2 {
       font-family: 'Playfair Display', serif;
       color: var(--brown);
-      font-size: 1.3rem;
+      font-size: clamp(1.1rem, 4vw, 1.3rem);
       margin-bottom: 0.4rem;
     }
+
     .api-setup p {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: clamp(0.82rem, 2.5vw, 0.9rem);
       margin-bottom: 1.2rem;
+      line-height: 1.5;
     }
+
     .api-input-row {
-      display: flex; gap: 0.7rem; flex-wrap: wrap; justify-content: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      align-items: stretch;
     }
+
     .api-input {
-      flex: 1;
-      min-width: 240px;
       border: 1.5px solid #e2d0be;
       border-radius: 12px;
       padding: 0.75rem 1.1rem;
@@ -492,40 +720,96 @@
       color: var(--text-dark);
       outline: none;
       transition: border-color 0.25s;
+      width: 100%;
+      -webkit-appearance: none;
     }
-    .api-input:focus { border-color: var(--orange-light); }
+
+    .api-input:focus {
+      border-color: var(--orange-light);
+    }
+
+    .api-btn-full {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* ---- BOTTOM ACTIONS ---- */
+    .bottom-actions {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .bottom-actions .btn-secondary {
+      flex: 1;
+      min-width: 130px;
+    }
 
     /* ---- HIDDEN ---- */
-    .hidden { display: none !important; }
-
-    /* ---- STEP FADE IN ---- */
-    .fade-in {
-      animation: fadeIn 0.5s ease forwards;
+    .hidden {
+      display: none !important;
     }
+
+    /* ---- FADE IN ---- */
+    .fade-in {
+      animation: fadeIn 0.45s ease forwards;
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* ---- FOOTER ---- */
     footer {
       text-align: center;
-      padding: 1.5rem;
+      padding: 1.5rem 1rem;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       position: relative;
       z-index: 1;
     }
 
-    /* ---- RESPONSIVE ---- */
-    @media (max-width: 640px) {
-      .card { padding: 1.5rem 1.2rem; margin: 1.5rem 1rem; }
-      header h1 { font-size: 2.2rem; }
-      .step-line { width: 45px; }
-      .ingredients-grid { grid-template-columns: 1fr 1fr; }
+    /* ---- RESPONSIVE TWEAKS ---- */
+    @media (min-width: 480px) {
+      .api-input-row {
+        flex-direction: row;
+      }
+
+      .api-btn-full {
+        width: auto;
+        max-width: none;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .ingredients-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-num-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+      }
+
+      .step-card:not(:last-child) .step-left::after {
+        left: 14px;
+        top: 34px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- HEADER -->
@@ -542,15 +826,16 @@
   <!-- API KEY SETUP -->
   <div class="api-setup" id="apiSetup">
     <h2>🔑 Clé API Google AI Studio</h2>
-    <p>Entrez votre clé API pour activer Moumou Cuisto. Elle reste stockée dans votre navigateur uniquement.</p>
+    <p>Entrez votre clé API pour activer Moumou Cuisto.<br />Elle reste stockée uniquement dans votre navigateur.</p>
     <div class="api-input-row">
       <input type="password" id="apiKeyInput" class="api-input" placeholder="AIza..." />
-      <button class="btn-main" onclick="saveApiKey()" style="margin-top:0;">
+      <button class="btn-main api-btn-full" onclick="saveApiKey()" style="margin-top:0;">
         ✨ Activer
       </button>
     </div>
-    <p style="margin-top:0.8rem; font-size:0.8rem;">
-      <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--orange); text-decoration:underline;">Obtenir une clé gratuite sur Google AI Studio →</a>
+    <p style="margin-top:0.9rem; font-size:0.8rem;">
+      <a href="https://aistudio.google.com/app/apikey" target="_blank"
+        style="color:var(--orange); text-decoration:underline;">Obtenir une clé gratuite sur Google AI Studio →</a>
     </p>
   </div>
 
@@ -575,37 +860,38 @@
       </div>
     </div>
 
-    <!-- ÉTAPE 1 : Saisie des envies -->
+    <!-- ÉTAPE 1 -->
     <div class="card fade-in" id="cardStep1">
       <div class="card-title">Qu'est-ce qui vous ferait plaisir ? 😊</div>
       <p class="card-subtitle">Dites-moi vos envies ou besoins — Moumou Cuisto s'occupe du reste !</p>
-      <textarea
-        id="userRequest"
+      <textarea id="userRequest"
         placeholder="Ex : je manque de fer, des idées de repas sains... ou un plat copieux pour des invités !"
-        rows="4"
-      ></textarea>
-      <br/>
+        rows="4"></textarea>
+      <br />
       <button class="btn-main" id="btnStep1" onclick="fetchMealSuggestions()">
         ✨ Trouver des idées
       </button>
-      <p style="margin-top:1rem; font-size:0.8rem; color:var(--text-muted);">
+      <p style="margin-top:1rem; font-size:0.78rem; color:var(--text-muted);">
         Envie de changer de clé API ?
-        <a href="#" onclick="resetApiKey(); return false;" style="color:var(--orange); text-decoration:underline;">Modifier</a>
+        <a href="#" onclick="resetApiKey(); return false;"
+          style="color:var(--orange); text-decoration:underline;">Modifier</a>
       </p>
     </div>
 
-    <!-- ÉTAPE 2 : Suggestions de repas -->
+    <!-- ÉTAPE 2 -->
     <div class="card fade-in hidden" id="cardStep2">
       <div class="card-title">Voici vos idées de repas 🍽️</div>
       <p class="card-subtitle" id="step2Subtitle">Cliquez sur un repas pour obtenir la recette complète !</p>
       <div class="meal-list" id="mealList"></div>
-      <button class="btn-secondary" onclick="goBackToStep1()">← Changer ma requête</button>
+      <div style="margin-top:1.2rem;">
+        <button class="btn-secondary" onclick="goBackToStep1()">← Changer ma requête</button>
+      </div>
     </div>
 
-    <!-- ÉTAPE 3 : Recette complète -->
+    <!-- ÉTAPE 3 -->
     <div class="card fade-in hidden" id="cardStep3">
       <div id="recipeContent"></div>
-      <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1.5rem;">
+      <div class="bottom-actions">
         <button class="btn-secondary" onclick="goBackToStep2()">← Autres idées</button>
         <button class="btn-secondary" onclick="goBackToStep1()">🔄 Nouvelle recherche</button>
       </div>
@@ -615,7 +901,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <span>Made with ❤️ & 🧄 by Moumou Cuisto · Propulsé par Gemini 2.0 Flash-Lite</span>
+    <span>Made with ❤️ & 🧄 by Moumou Cuisto · Propulsé par Gemini 2.5 Flash-Lite</span>
   </footer>
 
   <script>
@@ -624,7 +910,7 @@
     let currentMeals = [];
     let currentRequest = '';
 
-    // ---- API KEY MANAGEMENT ----
+    // ---- API KEY ----
     function saveApiKey() {
       const val = document.getElementById('apiKeyInput').value.trim();
       if (!val) { alert('Veuillez entrer une clé API valide.'); return; }
@@ -642,7 +928,6 @@
       document.getElementById('mainContent').classList.add('hidden');
     }
 
-    // Check saved key on load
     window.addEventListener('DOMContentLoaded', () => {
       const saved = localStorage.getItem('moumou_api_key');
       if (saved) {
@@ -651,32 +936,27 @@
         document.getElementById('apiSetup').classList.add('hidden');
         document.getElementById('mainContent').classList.remove('hidden');
       }
+      document.getElementById('userRequest')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.ctrlKey) fetchMealSuggestions();
+      });
     });
 
     // ---- STEPPER ----
     function setStep(n) {
-      const bubbles = [
-        document.getElementById('step1bubble'),
-        document.getElementById('step2bubble'),
-        document.getElementById('step3bubble'),
-      ];
-      const lines = [
-        document.getElementById('line1'),
-        document.getElementById('line2'),
-      ];
-      bubbles.forEach((b, i) => {
+      ['step1bubble', 'step2bubble', 'step3bubble'].forEach((id, i) => {
+        const b = document.getElementById(id);
         b.classList.remove('active', 'done');
         if (i + 1 < n) b.classList.add('done');
         else if (i + 1 === n) b.classList.add('active');
       });
-      lines.forEach((l, i) => {
-        l.classList.toggle('done', i + 1 < n);
+      ['line1', 'line2'].forEach((id, i) => {
+        document.getElementById(id).classList.toggle('done', i + 1 < n);
       });
     }
 
     // ---- NAVIGATION ----
     function showCard(id) {
-      ['cardStep1','cardStep2','cardStep3'].forEach(cid => {
+      ['cardStep1', 'cardStep2', 'cardStep3'].forEach(cid => {
         const el = document.getElementById(cid);
         el.classList.add('hidden');
         el.classList.remove('fade-in');
@@ -685,19 +965,13 @@
       target.classList.remove('hidden');
       void target.offsetWidth;
       target.classList.add('fade-in');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function goBackToStep1() {
-      setStep(1);
-      showCard('cardStep1');
-    }
+    function goBackToStep1() { setStep(1); showCard('cardStep1'); }
+    function goBackToStep2() { setStep(2); showCard('cardStep2'); }
 
-    function goBackToStep2() {
-      setStep(2);
-      showCard('cardStep2');
-    }
-
-    // ---- GEMINI API CALL ----
+    // ---- GEMINI ----
     async function callGemini(prompt) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${apiKey}`;
       const body = {
@@ -717,16 +991,6 @@
       return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
     }
 
-    // ---- LOADING UI ----
-    function showLoader(containerId, message) {
-      document.getElementById(containerId).innerHTML = `
-        <div class="loader">
-          <div class="loader-dots"><span></span><span></span><span></span></div>
-          <p class="loader-text">🧑‍🍳 ${message}</p>
-        </div>
-      `;
-    }
-
     // ---- ÉTAPE 1 → 2 ----
     async function fetchMealSuggestions() {
       const req = document.getElementById('userRequest').value.trim();
@@ -738,13 +1002,17 @@
 
       setStep(2);
       showCard('cardStep2');
-      showLoader('mealList', 'Moumou réfléchit à vos envies...');
-      document.getElementById('step2Subtitle').textContent = 'Cliquez sur un repas pour obtenir la recette complète !';
+      document.getElementById('mealList').innerHTML = `
+        <div class="loader">
+          <div class="loader-dots"><span></span><span></span><span></span></div>
+          <p class="loader-text">🧑‍🍳 Moumou réfléchit à vos envies...</p>
+        </div>
+      `;
 
-      const prompt = `Tu es Moumou Cuisto, un chef étoilé chaleureux et passionné. 
+      const prompt = `Tu es Moumou Cuisto, un chef étoilé chaleureux et passionné.
 L'utilisateur dit : "${req}"
 
-Propose EXACTEMENT 6 repas adaptés à cette demande. 
+Propose EXACTEMENT 6 repas adaptés à cette demande.
 Réponds UNIQUEMENT avec un JSON valide, sans markdown, sans backticks, sans texte avant ou après. Format :
 [
   {
@@ -757,14 +1025,15 @@ Assure-toi que les emojis sont variés et appropriés. Les plats doivent être r
 
       try {
         const raw = await callGemini(prompt);
-        const cleaned = raw.replace(/```json\n?/g,'').replace(/```\n?/g,'').trim();
+        const cleaned = raw.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
         const meals = JSON.parse(cleaned);
         currentMeals = meals;
         renderMealList(meals);
       } catch (e) {
         document.getElementById('mealList').innerHTML = `
-          <div style="color:var(--orange); text-align:center; padding:1rem;">
-            ⚠️ Oups ! ${e.message}<br/>
+          <div style="color:var(--orange); text-align:center; padding:1rem; font-size:0.9rem; line-height:1.6;">
+            ⚠️ Oups ! ${e.message}
+            <br/>
             <button class="btn-secondary" onclick="goBackToStep1()" style="margin-top:1rem;">← Réessayer</button>
           </div>
         `;
@@ -778,10 +1047,10 @@ Assure-toi que les emojis sont variés et appropriés. Les plats doivent être r
       meals.forEach((meal, i) => {
         const div = document.createElement('div');
         div.className = 'meal-item fade-in';
-        div.style.animationDelay = `${i * 0.08}s`;
+        div.style.animationDelay = `${i * 0.07}s`;
         div.innerHTML = `
           <span class="meal-emoji">${meal.emoji}</span>
-          <div>
+          <div style="flex:1; min-width:0;">
             <div class="meal-name">${meal.name}</div>
             <div class="meal-desc">${meal.description}</div>
           </div>
@@ -812,7 +1081,7 @@ Réponds UNIQUEMENT avec un JSON valide, sans markdown, sans backticks. Format E
   "title": "Nom complet du plat",
   "emoji": "${meal.emoji}",
   "servings": "Pour X personnes",
-  "time": "Temps total : Xmin",
+  "time": "Xmin",
   "difficulty": "Facile / Moyen / Élaboré",
   "intro": "Une phrase d'introduction chaleureuse du chef sur ce plat",
   "ingredients": [
@@ -821,23 +1090,26 @@ Réponds UNIQUEMENT avec un JSON valide, sans markdown, sans backticks. Format E
   ],
   "steps": [
     {
-      "title": "Titre court de l'étape",
-      "detail": "Explication complète et guidée, comme si tu expliquais à un débutant absolu. Sois précis sur les gestes, températures, durées."
+      "title": "Titre court de l'étape (3-5 mots max)",
+      "duration": "X min",
+      "detail": "Explication courte et claire en 1-2 phrases max. Précis sur les gestes et températures.",
+      "note": "Astuce ou point d'attention important (optionnel, laisser vide si rien à ajouter)"
     }
   ],
   "chefTip": "Un conseil de chef étoilé pour sublimer ce plat"
 }
-Mets AU MOINS 6 ingrédients précis avec quantités. Mets AU MOINS 6 étapes de préparation détaillées.`;
+Mets AU MOINS 6 ingrédients précis avec quantités. Mets AU MOINS 7 étapes courtes et claires. Chaque étape doit avoir un titre accrocheur, une durée estimée, et une explication concise (pas de pavé de texte). Le champ "note" est optionnel.`;
 
       try {
         const raw = await callGemini(prompt);
-        const cleaned = raw.replace(/```json\n?/g,'').replace(/```\n?/g,'').trim();
+        const cleaned = raw.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
         const recipe = JSON.parse(cleaned);
         renderRecipe(recipe);
       } catch (e) {
         document.getElementById('recipeContent').innerHTML = `
-          <div style="color:var(--orange); text-align:center; padding:1rem;">
-            ⚠️ Oups ! ${e.message}<br/>
+          <div style="color:var(--orange); text-align:center; padding:1rem; font-size:0.9rem; line-height:1.6;">
+            ⚠️ Oups ! ${e.message}
+            <br/>
             <button class="btn-secondary" onclick="goBackToStep2()" style="margin-top:1rem;">← Retour aux idées</button>
           </div>
         `;
@@ -846,56 +1118,63 @@ Mets AU MOINS 6 ingrédients précis avec quantités. Mets AU MOINS 6 étapes de
 
     function renderRecipe(r) {
       const ingHTML = r.ingredients.map(ing => `
-        <div class="ingredient-chip">${ing}</div>
+        <div class="ingredient-chip">
+          <span class="ingredient-dot">•</span>
+          <span>${ing}</span>
+        </div>
       `).join('');
 
       const stepsHTML = r.steps.map((s, i) => `
-        <div class="step-item">
-          <div class="step-number">${i + 1}</div>
-          <div class="step-text">
-            <strong>${s.title}</strong><br/>
-            ${s.detail}
+        <div class="step-card">
+          <div class="step-left">
+            <div class="step-num-circle">${i + 1}</div>
+          </div>
+          <div class="step-right">
+            <div class="step-header">
+              <span class="step-title-text">${s.title}</span>
+              ${s.duration ? `<span class="step-duration">⏱ ${s.duration}</span>` : ''}
+            </div>
+            <div class="step-detail-text">${s.detail}</div>
+            ${s.note && s.note.trim() ? `<div class="step-note">💡 ${s.note}</div>` : ''}
           </div>
         </div>
       `).join('');
 
       document.getElementById('recipeContent').innerHTML = `
-        <div class="recipe-section fade-in">
+        <div class="fade-in">
           <p class="recipe-tag">★ Recette de Chef ★</p>
           <div class="recipe-meal-title">${r.emoji} ${r.title}</div>
 
-          <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:1.4rem;">
-            <span style="background:#fef0e6; border:1px solid #e8d0b8; border-radius:50px; padding:0.3rem 0.9rem; font-size:0.82rem; color:var(--brown); font-weight:600;">👥 ${r.servings}</span>
-            <span style="background:#fef0e6; border:1px solid #e8d0b8; border-radius:50px; padding:0.3rem 0.9rem; font-size:0.82rem; color:var(--brown); font-weight:600;">⏱️ ${r.time}</span>
-            <span style="background:#fef0e6; border:1px solid #e8d0b8; border-radius:50px; padding:0.3rem 0.9rem; font-size:0.82rem; color:var(--brown); font-weight:600;">🎯 ${r.difficulty}</span>
+          <div class="recipe-badges">
+            <span class="recipe-badge">👥 ${r.servings}</span>
+            <span class="recipe-badge">⏱️ ${r.time}</span>
+            <span class="recipe-badge">🎯 ${r.difficulty}</span>
           </div>
 
-          <p style="color:var(--text-muted); font-style:italic; font-size:0.95rem; margin-bottom:1.5rem; line-height:1.6;">"${r.intro}"</p>
+          <p class="recipe-intro">"${r.intro}"</p>
 
           <div class="recipe-block">
-            <div class="recipe-block-title"><span class="block-icon">🧺</span> Ingrédients</div>
+            <div class="recipe-block-title">🧺 Ingrédients</div>
             <div class="ingredients-grid">${ingHTML}</div>
           </div>
 
           <div class="recipe-block">
-            <div class="recipe-block-title"><span class="block-icon">👨‍🍳</span> Méthode de préparation</div>
+            <div class="recipe-block-title">👨‍🍳 Méthode de préparation</div>
             <div class="steps-list">${stepsHTML}</div>
           </div>
 
           ${r.chefTip ? `
           <div class="chef-tip">
-            <strong>💡 Le conseil de Moumou :</strong> ${r.chefTip}
+            <span class="chef-tip-icon">💡</span>
+            <div>
+              <strong>Le conseil de Moumou</strong>
+              ${r.chefTip}
+            </div>
           </div>` : ''}
         </div>
       `;
     }
-
-    // ---- ENTER KEY on textarea ----
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('userRequest')?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && e.ctrlKey) fetchMealSuggestions();
-      });
-    });
   </script>
 </body>
+
 </html>
